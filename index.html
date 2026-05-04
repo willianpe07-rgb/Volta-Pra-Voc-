@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espaço Interno</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #eef2f7, #ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:#2d3436;
+}
+
+.container { width:92%; max-width:420px; }
+
+.card {
+    background:white;
+    padding:28px;
+    border-radius:22px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.08);
+    animation: fade 0.4s ease;
+}
+
+h1 { font-size:21px; margin-bottom:18px; }
+
+button {
+    width:100%;
+    padding:12px;
+    margin:7px 0;
+    border:none;
+    border-radius:14px;
+    background:#f4f7ff;
+    cursor:pointer;
+}
+
+button:hover { background:#e3ecff; }
+
+.hidden { display:none; }
+
+.small { font-size:14px; opacity:0.7; margin-top:10px; }
+
+.breath {
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background: radial-gradient(circle, #81ecec, #74b9ff);
+    margin:25px auto;
+    animation: breathe 4s infinite;
+}
+
+@keyframes breathe {
+    0% { transform:scale(0.8); }
+    50% { transform:scale(1.25); }
+    100% { transform:scale(0.8); }
+}
+
+.sugestao {
+    text-align:left;
+    margin-top:20px;
+}
+
+.sugestao p {
+    margin:6px 0;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="s1" class="card">
+<h1>Sem pensar muito… o que mais se aproxima do seu momento agora?</h1>
+
+<button onclick="go('pressao')">Tudo parece pesado</button>
+<button onclick="go('mente')">Minha mente não desacelera</button>
+<button onclick="go('cansaco')">Cansaço que não passa</button>
+<button onclick="go('vazio')">Sem energia ou motivação</button>
+
+<p class="small">Não precisa definir perfeitamente.</p>
+</div>
+
+<div id="s2" class="card hidden">
+<h1 id="msg"></h1>
+
+<button onclick="next2()">Seguir</button>
+</div>
+
+<div id="s3" class="card hidden">
+<h1 id="msg2"></h1>
+
+<button onclick="next3()">Continuar</button>
+</div>
+
+<div id="s4" class="card hidden">
+<h1>Vamos desacelerar um pouco</h1>
+
+<div class="breath"></div>
+
+<button onclick="next4()">Seguir</button>
+</div>
+
+<div id="s5" class="card hidden">
+<h1 id="finalText"></h1>
+
+<div class="sugestao">
+<p><strong>🌿 Corpo:</strong> levanta e anda 2 minutos, alonga o pescoço ou toma um copo de água</p>
+<p><strong>🧠 Mente:</strong> respira fundo 5 vezes e reduz o ritmo</p>
+<p><strong>✨ Espírito:</strong> lembra de algo que te faz seguir ou faz uma oração simples</p>
+</div>
+
+<p class="small">Pequenas ações mudam o dia.</p>
+
+<p style="margin-top:20px; font-size:13px; opacity:0.6;">
+feito com cuidado por<br>
+<strong>William Silva</strong>
+</p>
+
+<button onclick="restart()">Recomeçar</button>
+</div>
+
+</div>
+
+<script>
+
+function go(type){
+    show("s1","s2");
+
+    const map = {
+        pressao:"Quando tudo pesa, não é fraqueza sentir isso.",
+        mente:"Sua mente está sobrecarregada.",
+        cansaco:"Esse cansaço tem motivo.",
+        vazio:"Seu corpo está pedindo pausa."
+    };
+
+    msg.innerText = map[type];
+}
+
+function next2(){
+    show("s2","s3");
+
+    msg2.innerText = "Às vezes não é uma coisa só… é o acúmulo tentando aparecer.";
+}
+
+function next3(){
+    show("s3","s4");
+}
+
+function next4(){
+    show("s4","s5");
+
+    const texts = [
+        "Tudo muda quando você decide não continuar do mesmo jeito.",
+        "Você já sabe o que precisa ser feito. Falta confiar.",
+        "Sem o primeiro passo, nada muda.",
+        "Você não está preso. Só ainda não decidiu sair.",
+        "A mudança começa quando você para de se ignorar."
+    ];
+
+    finalText.innerText = texts[Math.floor(Math.random()*texts.length)];
+}
+
+function show(hide, show){
+    document.getElementById(hide).classList.add("hidden");
+    document.getElementById(show).classList.remove("hidden");
+}
+
+function restart(){
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
